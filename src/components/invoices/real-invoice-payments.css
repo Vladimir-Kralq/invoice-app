@@ -1,0 +1,121 @@
+.real-invoice-payments { margin-bottom: 16px; }
+.real-invoice-payments > .muted { margin-top: 3px; }
+.real-invoice-payments > .primary { margin-top: 12px; }
+.real-payment-progress { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; }
+.real-payment-progress progress { grid-column: 1 / -1; width: 100%; height: 8px; accent-color: var(--accent); }
+.real-payment-detail-link { margin-top: 14px; }
+.draft-confirmation.real-payment-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(460px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.real-payment-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.real-payment-dialog-header > div { min-width: 0; overflow-wrap: anywhere; }
+.real-payment-dialog-header h2 { font-size: 19px; line-height: 1.3; }
+.real-payment-dialog-header p { margin-top: 3px; font-size: 13px; }
+.real-payment-dialog-description { color: var(--muted); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.real-payment-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.real-payment-dialog-actions :is(button) { min-height: 38px; padding: 7px 10px; font-size: 13px; white-space: normal; }
+@media (max-width: 360px) {
+  .draft-confirmation.real-payment-dialog { padding: 13px; }
+  .real-payment-dialog-actions { justify-content: space-between; }
+}
+.real-payment-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 460px);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 14px;
+  overflow: auto;
+  border-radius: 14px 0 0 14px;
+  color: var(--text);
+}
+.real-payment-drawer::backdrop { background: #13182188; }
+.real-payment-drawer-toolbar { display: flex; justify-content: flex-end; }
+.real-payment-drawer .real-invoice-payments { padding-inline: 6px; }
+.invoice-dashboard .invoice-register .invoice-payment-open {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.invoice-dashboard .invoice-register .col-received { width: 138px; }
+@media (max-width: 480px) {
+  .real-payment-drawer { padding: 10px; border-radius: 0; }
+}
+@media print {
+  .real-payment-drawer, .real-invoice-payments, .invoice-mark-paid { display: none; }
+}
+.invoice-payment-header-slot { display: contents; }
+.invoice-header-payment-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 10px; min-width: 0; }
+.invoice-header-payment-actions > .invoice-status-badge { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 10px 15px; border: 1px solid; border-radius: 11px; font-size: 16px; font-weight: 650; line-height: 1.35; white-space: nowrap; }
+.invoice-header-payment-actions > .invoice-status-badge svg { width: 19px; height: 19px; flex: 0 0 auto; }
+.invoice-header-payment-actions > .invoice-status-badge.status-amber { color: #854b08; background: #fff5d9; border-color: #f0d88e; }
+.invoice-header-payment-actions > .invoice-status-badge.status-green { color: #17633b; background: #e8f6ed; border-color: #b9e1c7; }
+.invoice-header-payment-actions > .invoice-status-badge.status-red { color: #a51f2d; background: #fff0f0; border-color: #edc4c8; }
+.invoice-header-payment-actions > .invoice-status-badge.status-neutral { color: #465261; background: #f1f3f5; border-color: #dce1e6; }
+.invoice-header-payment-actions .badge { margin: 0; }
+.invoice-detail-view .detail-actions .invoice-mark-paid { min-height: 36px; padding: 6px 11px; font-size: 13px; gap: 6px; }
+.invoice-detail-view .invoice-header-payment-actions { align-items: center; gap: 9px; }
+.invoice-detail-view .invoice-header-payment-actions .invoice-mark-paid { min-height: 44px; padding: 9px 14px; border-radius: 10px; font-size: 14px; }
+.invoice-mark-paid svg { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .invoice-detail-view .invoice-header-payment-actions > .invoice-status-badge { min-height: 42px; padding: 9px 12px; font-size: 15px; }
+  .invoice-detail-view .invoice-header-payment-actions .invoice-mark-paid { min-height: 42px; }
+}
+
+.real-payment-detail-summary .real-payment-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.real-payment-detail-summary .real-payment-summary-cards > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+}
+.real-payment-summary-cards dt { font-size: 13px; }
+.real-payment-summary-cards dd { font-size: 19px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.real-payment-detail-summary .real-payment-progress { margin-bottom: 10px; font-size: 13px; }
+.real-payment-detail-summary .real-payment-progress progress { height: 5px; }
+.real-payment-detail-summary .demo-payment-history { margin-top: 12px; }
+.real-payment-detail-summary .demo-payment-history li { padding: 6px 0; }
+.real-payment-detail-summary .real-payment-history-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  font-size: 13px;
+}
+.real-payment-history-row .badge { margin: 0; justify-self: start; }
+@media (max-width: 540px) {
+  .real-payment-detail-summary .real-payment-summary-cards { gap: 6px; }
+  .real-payment-detail-summary .real-payment-summary-cards > div { padding: 8px; }
+  .real-payment-summary-cards dt { font-size: 12px; }
+  .real-payment-summary-cards dd { font-size: 15px; }
+  .real-payment-detail-summary .real-payment-history-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.invoice-manual-paid-badge { max-width: 100%; white-space: normal; }

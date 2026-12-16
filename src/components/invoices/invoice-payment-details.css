@@ -1,0 +1,110 @@
+﻿.invoice-payment-details {
+  --payment-red: var(--accent);
+  --payment-muted: #626976;
+  --payment-bank-bg: #f8f9fa;
+  --payment-method-bg: #fff5f6;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+[data-theme=dark] .invoice-payment-details {
+  --payment-red: #ff9aa6;
+  --payment-muted: #adb6c5;
+  --payment-bank-bg: var(--bg);
+  --payment-method-bg: var(--soft);
+}
+
+.invoice-payment-details h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.invoice-payment-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  gap: 10px;
+}
+.invoice-payment-grid-single { grid-template-columns: minmax(0, 310px); }
+.invoice-payment-method,
+.invoice-payment-bank {
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.invoice-payment-method {
+  display: grid;
+  align-self: start;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 8px;
+  border-inline-start: 2px solid var(--accent);
+  background: var(--payment-method-bg);
+}
+.invoice-payment-method svg { margin-top: 2px; color: var(--payment-red); }
+.invoice-payment-method > div { min-width: 0; overflow-wrap: anywhere; }
+.invoice-payment-method p { margin-top: 4px; color: var(--payment-muted); font-size: 14px; }
+.invoice-payment-bank { background: var(--payment-bank-bg); }
+.invoice-payment-bank-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 7px;
+}
+.invoice-payment-method h3,
+.invoice-payment-bank h3 { color: var(--text); font-size: 15px; font-weight: 600; line-height: 1.35; }
+.invoice-payment-demo {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--payment-red);
+  font-size: 10px;
+  font-weight: 650;
+}
+.invoice-payment-note,
+.invoice-payment-bank dt,
+.invoice-payment-bank p,
+.invoice-payment-bank dd.invoice-payment-missing { color: var(--payment-muted); }
+.invoice-payment-note,
+.invoice-payment-bank dt { font-size: 12px; }
+.invoice-payment-bank dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 640px;
+  gap: 16px 20px;
+  margin: 0;
+}
+.invoice-payment-bank .invoice-payment-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+.invoice-payment-field dt { font-weight: 400; }
+.invoice-payment-bank dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.invoice-payment-bank dd.invoice-payment-missing { font-weight: 400; }
+
+@media (max-width: 767px) {
+  .invoice-payment-grid { grid-template-columns: minmax(0, 1fr); }
+  .invoice-payment-method,
+  .invoice-payment-bank { padding: 10px 12px; }
+}
+@media (max-width: 380px) {
+  .invoice-payment-bank dl { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .invoice-payment-details { display: none; }
+}

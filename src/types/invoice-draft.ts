@@ -1,0 +1,10 @@
+import type { InvoicePayment, PaymentMethod } from '@/lib/invoice-payment';
+
+export type DraftLine = { id: string; item_code: string; item_name?: string; qty: string; rate: string; so_detail?: string; remaining_qty?: number; warehouse?: string; income_account?: string; cost_center?: string; uom?: string; uom_options?: string[] };
+export type DraftInput = { workflowId: string; mode: 'manual' | 'order'; company: string; customer: string; order: string; posting_date: string; due_date: string; selling_price_list: string; taxes_and_charges: string; set_warehouse: string; items: DraftLine[]; payment_method?: PaymentMethod; bank_account?: string };
+export type DraftContext = { company: string; customer: string; customer_name: string; tax_id?: string; address_display?: string; contact_display?: string; currency: string; selling_price_list: string; taxes_and_charges: string; set_warehouse: string; debit_to: string; cost_center: string; due_date: string; taxes: { description: string; rate?: number; charge_type?: string }[] };
+export type DraftPreview = { previewId: string; expiresAt: number; context: DraftContext; items: DraftLine[]; preliminary: { subtotal: string }; authoritative: null; writesEnabled: boolean; target: { origin: string; company: string }; payment?: InvoicePayment };
+export type DraftSaveResult = { name: string; invoice: import('./erp').Invoice; erpUrl: string; replayed: boolean; retryable: boolean; issueError?: string };
+export type DraftOption = { name: string; customer_name?: string; customer?: string; item_name?: string; default_currency?: string; currency?: string; image?: string; stock_uom?: string; sales_uom?: string };
+export type DraftFields = Record<string, string>;
+export type DraftOutcome = { state: string; name?: string; docstatus?: number; status?: string; retryable?: boolean; createdAt?: string; hasMore?: boolean; recentInvoices?: { name: string; creation: string; company: string; customer: string; status: string; docstatus: number }[] };
